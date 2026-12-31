@@ -1,0 +1,1110 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Proposta de Casamento | Frame Photography</title>
+  <meta
+    name="description"
+    content="Filmes cinematográficos de Pré-Wedding, Cerimônia e cobertura Storymaker pela Frame Photography. Condições facilitadas no Pix, boleto e cartão."
+  />
+
+  <!-- Google Fonts: Plus Jakarta Sans (Títulos) + Inter (Corpo) + Cormorant Garamond & Pinyon Script (Capa) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Inter:wght@400;500;600&family=Pinyon+Script&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            bgBase: "#09090B",
+            surface: "#111113",
+            surfaceAlt: "#141416",
+            surfaceBtn: "#1C1C1F",
+            limeBrand: "#B8FF2C",
+            orangeBrand: "#FF5A1F",
+          },
+          fontFamily: {
+            display: ['"Plus Jakarta Sans"', "sans-serif"],
+            sans: ['"Inter"', "sans-serif"],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #09090B;
+      color: #FAFAFA;
+      font-family: "Inter", sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    h1, h2, h3, .font-display {
+      font-family: "Plus Jakarta Sans", sans-serif;
+      letter-spacing: -0.025em;
+    }
+
+    .font-editorial {
+      font-family: "Cormorant Garamond", Georgia, serif;
+    }
+
+    .font-script {
+      font-family: "Pinyon Script", cursive;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    select option {
+      background-color: #111113;
+      color: #FAFAFA;
+    }
+
+    input[type="date"]::-webkit-calendar-picker-indicator {
+      filter: invert(1);
+      opacity: 0.7;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body class="bg-bgBase text-white overflow-x-clip selection:bg-limeBrand selection:text-bgBase">
+
+  <!-- ==================== 1. CABEÇALHO FIXO ==================== -->
+  <header class="sticky top-0 z-40 border-b border-white/[0.08] bg-bgBase/85 backdrop-blur-md">
+    <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-4 sm:px-6 lg:px-8">
+      <!-- Marca FRAME + dois pontos coloridos -->
+      <a href="#" aria-label="Frame Photography - Início" class="inline-flex items-center gap-2 focus:outline-none">
+        <span class="font-display text-lg font-extrabold tracking-tight text-white sm:text-xl">FRAME</span>
+        <span class="flex items-center gap-1" aria-hidden="true">
+          <span class="h-2 w-2 rounded-[3px] bg-orangeBrand"></span>
+          <span class="h-2 w-2 rounded-[3px] bg-limeBrand"></span>
+        </span>
+      </a>
+
+      <!-- Navegação Desktop -->
+      <nav aria-label="Navegação principal" class="hidden items-center gap-8 md:flex">
+        <a href="#processo" class="text-sm font-medium text-zinc-400 transition hover:text-white">Como funciona</a>
+        <a href="#pacotes" class="text-sm font-medium text-zinc-400 transition hover:text-white">Pacotes</a>
+        <a href="#pagamentos" class="text-sm font-medium text-zinc-400 transition hover:text-white">Pagamentos</a>
+        <a href="#orcamento" class="text-sm font-medium text-zinc-400 transition hover:text-white">Reservar data</a>
+      </nav>
+
+      <!-- CTA + Botão Mobile -->
+      <div class="flex items-center gap-3">
+        <a
+          href="#orcamento"
+          class="inline-flex items-center justify-center rounded-xl bg-orangeBrand px-4 py-2.5 text-xs font-bold text-white transition hover:brightness-110 focus:outline-none focus:ring-2 focus:ring-orangeBrand/60 sm:px-5 sm:text-sm"
+        >
+          Reservar data
+        </a>
+
+        <button
+          id="mobile-menu-btn"
+          type="button"
+          aria-label="Abrir menu"
+          aria-expanded="false"
+          class="inline-flex items-center justify-center rounded-xl border border-white/10 bg-surface p-2.5 text-zinc-300 transition hover:border-white/25 hover:text-white md:hidden"
+        >
+          <svg id="menu-icon-open" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16" />
+          </svg>
+          <svg id="menu-icon-close" class="hidden h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Menu Mobile -->
+    <div id="mobile-menu" class="hidden border-t border-white/[0.08] bg-surface px-4 pb-4 pt-3 md:hidden">
+      <nav class="flex flex-col gap-1.5">
+        <a href="#processo" class="mobile-nav-link rounded-xl px-3 py-2.5 text-sm font-medium text-zinc-300 hover:bg-white/5 hover:text-white">Como funciona</a>
+        <a href="#pacotes" class="mobile-nav-link rounded-xl px-3 py-2.5 text-sm font-medium text-zinc-300 hover:bg-white/5 hover:text-white">Pacotes</a>
+        <a href="#pagamentos" class="mobile-nav-link rounded-xl px-3 py-2.5 text-sm font-medium text-zinc-300 hover:bg-white/5 hover:text-white">Pagamentos</a>
+        <a href="#orcamento" class="mobile-nav-link rounded-xl px-3 py-2.5 text-sm font-medium text-zinc-300 hover:bg-white/5 hover:text-white">Reservar data</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- ==================== 2. CAPA EDITORIAL (HERO) ==================== -->
+    <section class="relative flex min-h-[calc(100vh-73px)] flex-col justify-between overflow-hidden border-b border-white/[0.08] bg-black">
+      <!-- Asterisco gigante em marca d'água na esquerda -->
+      <svg
+        aria-hidden="true"
+        viewBox="0 0 200 200"
+        class="pointer-events-none absolute -left-24 top-1/2 h-[420px] w-[420px] -translate-y-1/2 text-white/[0.035] sm:-left-28 sm:h-[620px] sm:w-[620px] lg:-left-20 lg:h-[760px] lg:w-[760px]"
+        fill="currentColor"
+      >
+        <rect x="86" y="4" width="28" height="192" />
+        <rect x="86" y="4" width="28" height="192" transform="rotate(45 100 100)" />
+        <rect x="86" y="4" width="28" height="192" transform="rotate(90 100 100)" />
+        <rect x="86" y="4" width="28" height="192" transform="rotate(135 100 100)" />
+      </svg>
+
+      <!-- Conteúdo central da capa -->
+      <div class="relative z-10 mx-auto flex w-full max-w-6xl flex-1 flex-col items-center justify-center px-4 py-16 text-center sm:px-6 sm:py-24 lg:px-8">
+        <div class="relative mx-auto flex w-full max-w-4xl flex-col items-center">
+          <!-- Asterisco verde-lima no canto superior direito -->
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 100 100"
+            class="reveal absolute -top-10 right-2 h-9 w-9 text-limeBrand sm:-top-12 sm:right-6 sm:h-12 sm:w-12 lg:right-8 lg:h-14 lg:w-14"
+            fill="currentColor"
+          >
+            <rect x="42" y="6" width="16" height="88" />
+            <rect x="42" y="6" width="16" height="88" transform="rotate(45 50 50)" />
+            <rect x="42" y="6" width="16" height="88" transform="rotate(90 50 50)" />
+            <rect x="42" y="6" width="16" height="88" transform="rotate(135 50 50)" />
+          </svg>
+
+          <!-- Assinatura discreta acima do título -->
+          <p class="reveal mb-4 font-sans text-[11px] uppercase tracking-[0.34em] text-zinc-400 sm:mb-5 sm:text-xs">
+            <span class="font-normal">FRAME</span> <strong class="font-bold text-white">PHOTOGRAPHY</strong>
+          </p>
+
+          <!-- Bloco tipográfico centralizado "PROPOSTA / COMERCIAL" com "E" caligráfico -->
+          <h1 class="reveal font-editorial font-medium uppercase leading-[0.88] tracking-[0.01em] select-none">
+            <span class="block text-[3.4rem] text-[#F5F5F0] sm:text-[5.5rem] md:text-[7rem] lg:text-[8.25rem]">
+              PROPOSTA
+            </span>
+            <span class="mt-1 inline-flex items-baseline justify-center text-[3.4rem] text-limeBrand sm:text-[5.5rem] md:text-[7rem] lg:text-[8.25rem]">
+              <span>COM</span><span class="font-script -mx-1.5 inline-block translate-y-[0.06em] px-1 text-[1.22em] font-normal normal-case leading-none sm:-mx-2.5 md:-mx-3">E</span><span>RCIAL</span>
+            </span>
+          </h1>
+
+          <!-- Selo em pill centralizado abaixo do título -->
+          <div class="reveal mt-7 sm:mt-9">
+            <span class="inline-flex items-center rounded-full border border-limeBrand/75 px-6 py-2 font-sans text-xs tracking-normal text-zinc-200 sm:px-8 sm:py-2.5 sm:text-sm">
+              <strong class="mr-1.5 font-bold text-white">Casamentos</strong> • Pré-Wedding, Cerimônia &amp; Storymaker
+            </span>
+          </div>
+
+          <p class="reveal mt-5 max-w-xl text-sm leading-relaxed text-zinc-400 sm:text-base">
+            O seu propósito precisa ser eternizado. Filmes cinematográficos com olhar autoral e cobertura em tempo real para vocês reviverem cada detalhe.
+          </p>
+        </div>
+      </div>
+
+      <!-- Barra inferior minimalista estilo editorial -->
+      <div class="relative z-10 mx-auto w-full max-w-6xl px-4 pb-8 pt-4 sm:px-6 lg:px-8">
+        <div class="reveal flex flex-wrap items-center justify-between gap-4 border-t border-white/[0.06] pt-6 text-xs text-zinc-300 sm:text-sm">
+          <!-- 3 ícones geométricos em verde-lima -->
+          <div class="flex items-center gap-2.5 text-limeBrand" aria-hidden="true">
+            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none">
+              <circle cx="9.5" cy="12" r="6" fill="currentColor" />
+              <circle cx="15" cy="12" r="5.5" stroke="currentColor" stroke-width="1.6" />
+            </svg>
+            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <path d="M7 6a6 6 0 010 12" />
+              <path d="M17 6a6 6 0 000 12" />
+            </svg>
+            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+              <circle cx="12" cy="12" r="7.5" />
+              <ellipse cx="12" cy="12" rx="3.2" ry="7.5" />
+              <line x1="4.5" y1="12" x2="19.5" y2="12" />
+            </svg>
+          </div>
+
+          <!-- Assinatura central -->
+          <div class="text-zinc-300">
+            <strong class="font-semibold text-white">Frame Photography</strong> • Uma extensão @frameemarketing
+          </div>
+
+          <!-- Ano à direita -->
+          <div class="text-zinc-400">
+            temporada <strong class="font-semibold text-white">2026 / 2027</strong>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 3. SEÇÃO PROCESSO (#processo) ==================== -->
+    <section id="processo" class="scroll-mt-20 border-b border-white/[0.08] bg-bgBase py-20 sm:py-24">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <div class="reveal max-w-2xl">
+          <span class="text-xs font-bold uppercase tracking-widest text-orangeBrand">NOSSA EXPERIÊNCIA</span>
+          <h2 class="mt-2 font-display text-3xl font-extrabold text-white sm:text-4xl">
+            Como funciona
+          </h2>
+          <p class="mt-3 text-base text-zinc-400">
+            Do primeiro encontro à entrega final, cuidamos de cada detalhe com direção leve, sensibilidade e padrão cinematográfico.
+          </p>
+        </div>
+
+        <!-- Grid de 4 cards vibrantes alternando Laranja e Verde-Lima -->
+        <div class="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          <!-- Card 01 -->
+          <article class="reveal flex flex-col justify-between rounded-2xl bg-orangeBrand p-6 text-bgBase transition-transform duration-300 hover:-translate-y-1">
+            <div>
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-display text-3xl font-extrabold leading-none">01</span>
+                <span class="text-[11px] font-bold uppercase tracking-wider text-bgBase/80">ALINHAMENTO</span>
+              </div>
+              <h3 class="mt-7 font-display text-xl font-extrabold">Reunião com o casal</h3>
+              <p class="mt-2.5 text-sm leading-relaxed text-bgBase/85">
+                Conhecemos a história de vocês, referências visuais, locação do pré-wedding e o cronograma da cerimônia.
+              </p>
+            </div>
+          </article>
+
+          <!-- Card 02 -->
+          <article class="reveal flex flex-col justify-between rounded-2xl bg-limeBrand p-6 text-bgBase transition-transform duration-300 hover:-translate-y-1">
+            <div>
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-display text-3xl font-extrabold leading-none">02</span>
+                <span class="text-[11px] font-bold uppercase tracking-wider text-bgBase/80">PRÉ-WEDDING</span>
+              </div>
+              <h3 class="mt-7 font-display text-xl font-extrabold">Captação leve</h3>
+              <p class="mt-2.5 text-sm leading-relaxed text-bgBase/85">
+                Direção espontânea, sem poses travadas, aproveitando a luz natural para cenas verdadeiras e emocionantes.
+              </p>
+            </div>
+          </article>
+
+          <!-- Card 03 -->
+          <article class="reveal flex flex-col justify-between rounded-2xl bg-orangeBrand p-6 text-bgBase transition-transform duration-300 hover:-translate-y-1">
+            <div>
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-display text-3xl font-extrabold leading-none">03</span>
+                <span class="text-[11px] font-bold uppercase tracking-wider text-bgBase/80">GRANDE DIA</span>
+              </div>
+              <h3 class="mt-7 font-display text-xl font-extrabold">Cerimônia &amp; Story</h3>
+              <p class="mt-2.5 text-sm leading-relaxed text-bgBase/85">
+                Registro discreto dos votos e olhares — com opção de Storymaker dedicado para entregas rápidas em até 24h.
+              </p>
+            </div>
+          </article>
+
+          <!-- Card 04 -->
+          <article class="reveal flex flex-col justify-between rounded-2xl bg-limeBrand p-6 text-bgBase transition-transform duration-300 hover:-translate-y-1">
+            <div>
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-display text-3xl font-extrabold leading-none">04</span>
+                <span class="text-[11px] font-bold uppercase tracking-wider text-bgBase/80">ETERNIZAÇÃO</span>
+              </div>
+              <h3 class="mt-7 font-display text-xl font-extrabold">Edição &amp; entrega</h3>
+              <p class="mt-2.5 text-sm leading-relaxed text-bgBase/85">
+                Montagem narrativa, tratamento de cor cinematográfico, áudio limpo e entrega digital em alta resolução.
+              </p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 4. SEÇÃO PACOTES (#pacotes) ==================== -->
+    <section id="pacotes" class="scroll-mt-20 border-b border-white/[0.08] bg-bgBase py-20 sm:py-24">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <!-- Cabeçalho -->
+        <div class="reveal flex flex-col items-start justify-between gap-6 md:flex-row md:items-end">
+          <div class="max-w-2xl">
+            <span class="text-xs font-bold uppercase tracking-widest text-orangeBrand">INVESTIMENTO</span>
+            <h2 class="mt-2 font-display text-3xl font-extrabold text-white sm:text-4xl">
+              Escolha o formato ideal
+            </h2>
+            <p class="mt-3 text-base text-zinc-400">
+              Você pode contratar apenas o Pré-Wedding, apenas a Cerimônia, o combo dos dois ou elevar a experiência com Storymaker incluso.
+            </p>
+          </div>
+
+          <!-- Tag destaque de desconto à vista -->
+          <div class="inline-flex items-center gap-2 rounded-full border border-limeBrand/40 bg-limeBrand/10 px-4 py-2 text-xs font-bold text-limeBrand">
+            <span class="h-2 w-2 rounded-full bg-limeBrand"></span>
+            5% de desconto no Pix à vista
+          </div>
+        </div>
+
+        <!-- Grid de 4 cards de pacotes -->
+        <div id="packages-grid" class="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-4">
+          <!-- Renderizado via JavaScript -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 5. SEÇÃO CONDIÇÕES DE PAGAMENTO (#pagamentos) ==================== -->
+    <section id="pagamentos" class="scroll-mt-20 border-b border-white/[0.08] bg-bgBase py-20 sm:py-24">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <div class="reveal flex flex-col items-start justify-between gap-6 lg:flex-row lg:items-end">
+          <div class="max-w-2xl">
+            <span class="text-xs font-bold uppercase tracking-widest text-orangeBrand">FACILIDADE PARA O CASAL</span>
+            <h2 class="mt-2 font-display text-3xl font-extrabold text-white sm:text-4xl">
+              Formas de pagamento
+            </h2>
+            <p class="mt-3 text-base text-zinc-400">
+              Selecione um pacote abaixo para simular automaticamente os valores em cada condição de pagamento.
+            </p>
+          </div>
+
+          <!-- Seletor rápido de pacote para simulação -->
+          <div class="w-full sm:w-auto">
+            <label for="sim-package-select" class="block text-[11px] font-bold uppercase tracking-wider text-zinc-400">
+              SIMULAR COM O PACOTE
+            </label>
+            <select
+              id="sim-package-select"
+              class="mt-2 w-full rounded-xl border border-white/[0.12] bg-surface px-4 py-2.5 text-sm font-semibold text-white focus:border-limeBrand focus:outline-none sm:min-w-[290px]"
+            >
+              <!-- Populado via JS -->
+            </select>
+          </div>
+        </div>
+
+        <!-- Grid de opções de pagamento -->
+        <div id="payment-options-grid" class="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          <!-- Renderizado via JS -->
+        </div>
+
+        <!-- Nota de reserva e transparência -->
+        <div class="reveal mt-8 flex justify-center">
+          <div class="inline-flex flex-wrap items-center justify-center gap-2.5 rounded-2xl border border-white/[0.08] bg-surface px-5 py-3 text-center text-xs font-medium text-zinc-300 sm:rounded-full sm:text-sm">
+            <svg class="h-4 w-4 shrink-0 text-orangeBrand" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+            <span>A data fica oficialmente reservada mediante assinatura do contrato e confirmação do sinal/primeira parcela.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 6. SEÇÃO ORÇAMENTO (#orcamento) ==================== -->
+    <section id="orcamento" class="scroll-mt-20 bg-bgBase py-20 sm:py-24">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <!-- Cabeçalho centralizado -->
+        <div class="reveal mx-auto max-w-xl text-center">
+          <span class="text-xs font-bold uppercase tracking-widest text-orangeBrand">RESERVE SUA DATA</span>
+          <h2 class="mt-2 font-display text-3xl font-extrabold text-white sm:text-4xl">
+            Fechar proposta pelo WhatsApp
+          </h2>
+          <p class="mt-3 text-base text-zinc-400">
+            Escolha o pacote e a condição de pagamento preferida. Já montamos a mensagem pronta para verificarmos a disponibilidade da sua data.
+          </p>
+
+          <!-- Pill centralizado com seleção em tempo real -->
+          <div class="mt-6 inline-flex items-center gap-2 rounded-full border border-white/[0.08] bg-surface px-4 py-2 text-xs font-medium text-zinc-300 sm:text-sm">
+            <span class="h-2 w-2 shrink-0 rounded-full bg-limeBrand"></span>
+            <span id="selected-pill-text">
+              Selecionado: <strong class="font-semibold text-white">Pré-Wedding + Cerimônia — R$ 3.000</strong>
+            </span>
+          </div>
+        </div>
+
+        <!-- Card escuro centralizado com formulário -->
+        <form
+          id="quote-form"
+          novalidate
+          class="reveal mx-auto mt-8 max-w-2xl rounded-2xl border border-white/[0.08] bg-surface p-6 sm:p-8"
+        >
+          <!-- Feedback inline -->
+          <div
+            id="form-feedback"
+            role="status"
+            class="mb-6 hidden rounded-xl border px-4 py-3 text-sm font-medium"
+          ></div>
+
+          <!-- Linha 1: Pacote e Forma de Pagamento -->
+          <div class="grid grid-cols-1 gap-5 sm:grid-cols-2">
+            <div>
+              <label for="form-package" class="block text-[11px] font-bold uppercase tracking-wider text-zinc-400">
+                PACOTE ESCOLHIDO
+              </label>
+              <select
+                id="form-package"
+                name="package"
+                class="mt-2 w-full rounded-xl border border-white/[0.08] bg-surfaceAlt px-4 py-3 text-sm font-medium text-white focus:border-limeBrand focus:outline-none"
+              >
+                <!-- Populado via JS -->
+              </select>
+            </div>
+
+            <div>
+              <label for="form-payment" class="block text-[11px] font-bold uppercase tracking-wider text-zinc-400">
+                FORMA DE PAGAMENTO
+              </label>
+              <select
+                id="form-payment"
+                name="payment"
+                class="mt-2 w-full rounded-xl border border-white/[0.08] bg-surfaceAlt px-4 py-3 text-sm font-medium text-white focus:border-limeBrand focus:outline-none"
+              >
+                <!-- Populado via JS -->
+              </select>
+            </div>
+          </div>
+
+          <!-- Resumo dinâmico do valor no formulário -->
+          <div id="form-price-summary" class="mt-5 rounded-xl border border-limeBrand/25 bg-limeBrand/[0.06] px-4 py-3 text-xs text-zinc-200 sm:text-sm">
+            <!-- Atualizado via JS -->
+          </div>
+
+          <!-- Linha 2: Nome do casal e Data -->
+          <div class="mt-5 grid grid-cols-1 gap-5 sm:grid-cols-2">
+            <div>
+              <label for="form-couple" class="block text-[11px] font-bold uppercase tracking-wider text-zinc-400">
+                NOME DO CASAL *
+              </label>
+              <input
+                id="form-couple"
+                name="couple"
+                type="text"
+                required
+                placeholder="Ex: Ana & Lucas"
+                class="mt-2 w-full rounded-xl border border-white/[0.08] bg-surfaceAlt px-4 py-3 text-sm text-white placeholder:text-zinc-500 focus:border-limeBrand focus:outline-none"
+              />
+            </div>
+
+            <div>
+              <label for="form-date" class="block text-[11px] font-bold uppercase tracking-wider text-zinc-400">
+                DATA DO CASAMENTO *
+              </label>
+              <input
+                id="form-date"
+                name="date"
+                type="date"
+                required
+                class="mt-2 w-full rounded-xl border border-white/[0.08] bg-surfaceAlt px-4 py-3 text-sm text-white focus:border-limeBrand focus:outline-none"
+              />
+            </div>
+          </div>
+
+          <!-- Linha 3: Cidade / Local -->
+          <div class="mt-5">
+            <label for="form-city" class="block text-[11px] font-bold uppercase tracking-wider text-zinc-400">
+              CIDADE / LOCAL DA CERIMÔNIA
+            </label>
+            <input
+              id="form-city"
+              name="city"
+              type="text"
+              value="Ourinhos - SP"
+              placeholder="Ex: Ourinhos - SP (Igreja / Chácara)"
+              class="mt-2 w-full rounded-xl border border-white/[0.08] bg-surfaceAlt px-4 py-3 text-sm text-white placeholder:text-zinc-500 focus:border-limeBrand focus:outline-none"
+            />
+          </div>
+
+          <!-- Linha 4: Observações -->
+          <div class="mt-5">
+            <label for="form-notes" class="block text-[11px] font-bold uppercase tracking-wider text-zinc-400">
+              OBSERVAÇÕES (OPCIONAL)
+            </label>
+            <textarea
+              id="form-notes"
+              name="notes"
+              rows="3"
+              placeholder="Conte sobre o estilo do casamento, horário da cerimônia ou local pensado para o pré-wedding..."
+              class="mt-2 w-full rounded-xl border border-white/[0.08] bg-surfaceAlt px-4 py-3 text-sm text-white placeholder:text-zinc-500 focus:border-limeBrand focus:outline-none"
+            ></textarea>
+          </div>
+
+          <!-- Botão de envio -->
+          <div class="mt-7">
+            <button
+              type="submit"
+              class="flex w-full items-center justify-center gap-2.5 rounded-xl bg-limeBrand px-6 py-4 text-sm font-bold text-bgBase transition hover:brightness-95 focus:outline-none focus:ring-2 focus:ring-limeBrand/60 sm:text-base"
+            >
+              <svg class="h-5 w-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M20.52 3.48A11.86 11.86 0 0012.06 0C5.49 0 .14 5.35.14 11.92c0 2.1.55 4.15 1.59 5.96L0 24l6.29-1.65a11.88 11.88 0 005.77 1.47h.01c6.57 0 11.92-5.35 11.92-11.92 0-3.18-1.24-6.17-3.47-8.42zm-8.46 18.33h-.01a9.89 9.89 0 01-5.04-1.38l-.36-.21-3.73.98 1-3.64-.24-.37a9.86 9.86 0 01-1.52-5.27c0-5.46 4.44-9.9 9.91-9.9 2.64 0 5.13 1.03 7 2.9a9.84 9.84 0 012.9 7c0 5.46-4.45 9.89-9.91 9.89zm5.43-7.42c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.21 5.09 4.5.71.31 1.27.49 1.7.63.72.23 1.37.2 1.88.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35z"/>
+              </svg>
+              Consultar disponibilidade no WhatsApp
+            </button>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== 7. RODAPÉ ==================== -->
+  <footer class="border-t border-white/[0.08] bg-bgBase py-10">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col justify-between gap-6 sm:flex-row sm:items-center">
+        <div class="flex items-center gap-2">
+          <span class="font-display text-lg font-extrabold tracking-tight text-white">FRAME</span>
+          <span class="flex items-center gap-1" aria-hidden="true">
+            <span class="h-2 w-2 rounded-[3px] bg-orangeBrand"></span>
+            <span class="h-2 w-2 rounded-[3px] bg-limeBrand"></span>
+          </span>
+          <span class="ml-1 text-xs font-medium text-zinc-400">Photography</span>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-6 text-sm text-zinc-400">
+          <a
+            href="https://www.instagram.com/frameemarketing/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="transition hover:text-white"
+          >
+            @frameemarketing
+          </a>
+          <a
+            href="https://wa.me/5514998676960"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="transition hover:text-limeBrand"
+          >
+            (14) 99867-6960
+          </a>
+        </div>
+      </div>
+
+      <div class="mt-6 border-t border-white/[0.08] pt-6 text-xs text-zinc-500">
+        © 2026 Frame Photography — Uma extensão Frame Marketing e Estratégia. Ourinhos - SP.
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== BOTÃO FLUTUANTE WHATSAPP ==================== -->
+  <a
+    href="https://wa.me/5514998676960"
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="Falar com a Frame no WhatsApp"
+    class="fixed bottom-5 right-5 z-50 flex h-12 w-12 items-center justify-center rounded-full border border-white/10 bg-limeBrand text-bgBase shadow-lg transition hover:scale-105 hover:brightness-95 focus:outline-none focus:ring-2 focus:ring-limeBrand/60"
+  >
+    <svg class="h-6 w-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M20.52 3.48A11.86 11.86 0 0012.06 0C5.49 0 .14 5.35.14 11.92c0 2.1.55 4.15 1.59 5.96L0 24l6.29-1.65a11.88 11.88 0 005.77 1.47h.01c6.57 0 11.92-5.35 11.92-11.92 0-3.18-1.24-6.17-3.47-8.42zm-8.46 18.33h-.01a9.89 9.89 0 01-5.04-1.38l-.36-.21-3.73.98 1-3.64-.24-.37a9.86 9.86 0 01-1.52-5.27c0-5.46 4.44-9.9 9.91-9.9 2.64 0 5.13 1.03 7 2.9a9.84 9.84 0 012.9 7c0 5.46-4.45 9.89-9.91 9.89zm5.43-7.42c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.21 5.09 4.5.71.31 1.27.49 1.7.63.72.23 1.37.2 1.88.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35z"/>
+    </svg>
+  </a>
+
+  <!-- ==================== SCRIPT INTERATIVO ==================== -->
+  <script>
+    (function () {
+      const WHATSAPP_NUMBER = "5514998676960";
+
+      // 4 Pacotes de Casamento
+      const PACKAGES = [
+        {
+          id: "pre-wedding",
+          name: "Só Pré-Wedding",
+          subtitle: "Ensaio em vídeo externo com direção leve e narrativa romântica.",
+          price: 1290,
+          featured: false,
+          badge: "",
+          features: [
+            "Filme cinematográfico do Pré-Wedding",
+            "Direção espontânea e captação externa",
+            "Trilha sonora emocional e color grading",
+            "1 corte vertical (Reels) pronto para postar",
+            "Entrega digital em alta resolução",
+          ],
+        },
+        {
+          id: "cerimonia",
+          name: "Só Cerimônia",
+          subtitle: "Registro completo e sensível do momento mais esperado do grande dia.",
+          price: 2190,
+          featured: false,
+          badge: "",
+          features: [
+            "Filme cinematográfico da Cerimônia",
+            "Entrada, votos, alianças e saída",
+            "Captação de áudio dos votos",
+            "1 teaser vertical (Reels) dos melhores momentos",
+            "Entrega digital em alta resolução",
+          ],
+        },
+        {
+          id: "combo-casamento",
+          name: "Pré-Wedding + Cerimônia",
+          subtitle: "A história completa do casal com economia especial no combo.",
+          price: 3000,
+          featured: true,
+          badge: "MAIS ESCOLHIDO",
+          features: [
+            "Filme completo do Pré-Wedding",
+            "Filme completo da Cerimônia",
+            "Captação de áudio dos votos + color grading",
+            "2 cortes verticais (Reels) para redes sociais",
+            "Economia de R$ 480 no combo",
+          ],
+        },
+        {
+          id: "completo-storymaker",
+          name: "Combo + Storymaker",
+          subtitle: "Cinema + cobertura em tempo real na cerimônia para reviver tudo em 24h.",
+          price: 3890,
+          featured: false,
+          accent: "orange",
+          badge: "EXPERIÊNCIA COMPLETA",
+          features: [
+            "Tudo do pacote Pré-Wedding + Cerimônia",
+            "Storymaker dedicado durante a Cerimônia",
+            "Bastidores, detalhes e reações em 4K mobile",
+            "Vídeos verticais editados entregues em até 24h",
+            "Envio dos registros selecionados para Stories",
+          ],
+        },
+      ];
+
+      // Formas de Pagamento
+      const PAYMENT_METHODS = [
+        {
+          id: "pix-avista",
+          title: "Pix à vista",
+          tag: "5% OFF",
+          tagTone: "lime",
+          shortLabel: "Pix à vista (5% de desconto)",
+          description: "Melhor condição de investimento com desconto imediato no fechamento.",
+          compute: (price) => {
+            const finalVal = Math.round(price * 0.95);
+            const saved = price - finalVal;
+            return {
+              headline: formatBRL(finalVal),
+              detail: `Economia de ${formatBRL(saved)} sobre ${formatBRL(price)}`,
+              whatsappSummary: `Pix à vista com 5% OFF (${formatBRL(finalVal)})`,
+            };
+          },
+        },
+        {
+          id: "entrada-50-50",
+          title: "50% + 50% sem juros",
+          tag: "CLÁSSICO",
+          tagTone: "neutral",
+          shortLabel: "50% na reserva + 50% antes do evento",
+          description: "Metade na assinatura do contrato e metade até 7 dias antes da cerimônia.",
+          compute: (price) => {
+            const half = price / 2;
+            return {
+              headline: `2x de ${formatBRL(half)}`,
+              detail: `${formatBRL(half)} na reserva + ${formatBRL(half)} na semana do evento`,
+              whatsappSummary: `50% + 50% sem juros (2x de ${formatBRL(half)})`,
+            };
+          },
+        },
+        {
+          id: "entrada-30-70",
+          title: "30% + 70% sem juros",
+          tag: "SINAL REDUZIDO",
+          tagTone: "neutral",
+          shortLabel: "30% na reserva + 70% antes do evento",
+          description: "Garanta a data com entrada menor e quite o restante mais perto do casamento.",
+          compute: (price) => {
+            const p30 = Math.round(price * 0.3);
+            const p70 = price - p30;
+            return {
+              headline: `${formatBRL(p30)} + ${formatBRL(p70)}`,
+              detail: `30% na reserva da data + 70% até 7 dias antes`,
+              whatsappSummary: `30% + 70% sem juros (${formatBRL(p30)} + ${formatBRL(p70)})`,
+            };
+          },
+        },
+        {
+          id: "boleto-6x",
+          title: "Boleto em até 6x",
+          tag: "SEM JUROS",
+          tagTone: "orange",
+          shortLabel: "Boleto bancário em até 6x sem juros",
+          description: "Parcelamento mensal via boleto (3x a 6x) sem comprometer o limite do cartão.",
+          compute: (price) => {
+            const p3 = price / 3;
+            const p6 = price / 6;
+            return {
+              headline: `6x de ${formatBRL(p6)}`,
+              detail: `Ou 3x de ${formatBRL(p3)} no boleto sem juros`,
+              whatsappSummary: `Boleto em até 6x sem juros (6x de ${formatBRL(p6)})`,
+            };
+          },
+        },
+        {
+          id: "cartao-10x",
+          title: "Cartão em até 10x",
+          tag: "COM JUROS",
+          tagTone: "neutral",
+          shortLabel: "Cartão de crédito em até 10x (com juros)",
+          description: "Parcele em até 10x no cartão de crédito com taxas da operadora.",
+          compute: (price) => {
+            // Taxa ilustrativa ~2.49% a.m. (PMT)
+            const r = 0.0249;
+            const n = 10;
+            const pmt = (price * (r * Math.pow(1 + r, n))) / (Math.pow(1 + r, n) - 1);
+            return {
+              headline: `10x de ~${formatBRL(pmt)}`,
+              detail: `Estimativa com juros da operadora (valor exato na maquininha)`,
+              whatsappSummary: `Cartão de crédito em até 10x com juros`,
+            };
+          },
+        },
+        {
+          id: "combinado",
+          title: "Plano personalizado",
+          tag: "FLEXÍVEL",
+          tagTone: "neutral",
+          shortLabel: "Combinar entrada no Pix + saldo parcelado",
+          description: "Quer dar uma entrada no Pix e parcelar o restante no boleto ou cartão? Nós adaptamos.",
+          compute: (price) => {
+            return {
+              headline: `Sob medida`,
+              detail: `Base de ${formatBRL(price)} — montamos juntos no WhatsApp`,
+              whatsappSummary: `Condição personalizada (entrada + saldo parcelado)`,
+            };
+          },
+        },
+      ];
+
+      // Estado inicial
+      let selectedPackageId = "combo-casamento";
+      let selectedPaymentId = "pix-avista";
+
+      // Formatador BRL
+      function formatBRL(value) {
+        return value.toLocaleString("pt-BR", {
+          style: "currency",
+          currency: "BRL",
+          minimumFractionDigits: Number.isInteger(value) ? 0 : 2,
+          maximumFractionDigits: Number.isInteger(value) ? 0 : 2,
+        });
+      }
+
+      function getPackage(id) {
+        return PACKAGES.find((p) => p.id === id) || PACKAGES[2];
+      }
+
+      function getPayment(id) {
+        return PAYMENT_METHODS.find((m) => m.id === id) || PAYMENT_METHODS[0];
+      }
+
+      // Elementos do DOM
+      const packagesGrid = document.getElementById("packages-grid");
+      const paymentOptionsGrid = document.getElementById("payment-options-grid");
+      const simPackageSelect = document.getElementById("sim-package-select");
+      const formPackage = document.getElementById("form-package");
+      const formPayment = document.getElementById("form-payment");
+      const selectedPillText = document.getElementById("selected-pill-text");
+      const formPriceSummary = document.getElementById("form-price-summary");
+      const quoteForm = document.getElementById("quote-form");
+      const formFeedback = document.getElementById("form-feedback");
+
+      // Menu Mobile
+      const mobileMenuBtn = document.getElementById("mobile-menu-btn");
+      const mobileMenu = document.getElementById("mobile-menu");
+      const menuIconOpen = document.getElementById("menu-icon-open");
+      const menuIconClose = document.getElementById("menu-icon-close");
+      const mobileNavLinks = document.querySelectorAll(".mobile-nav-link");
+
+      // Renderiza os 4 pacotes
+      function renderPackages() {
+        packagesGrid.innerHTML = PACKAGES.map((pkg) => {
+          const isLime = pkg.featured;
+          const isOrange = pkg.accent === "orange";
+
+          const borderClass = isLime
+            ? "border-limeBrand"
+            : isOrange
+            ? "border-orangeBrand/80"
+            : "border-white/[0.08]";
+
+          const badgeHtml = pkg.badge
+            ? `<span class="inline-flex items-center rounded-full px-2.5 py-1 text-[10px] font-extrabold uppercase tracking-wider ${
+                isLime
+                  ? "bg-limeBrand text-bgBase"
+                  : "bg-orangeBrand text-white"
+              }">${pkg.badge}</span>`
+            : "";
+
+          const buttonClass = isLime
+            ? "bg-limeBrand text-bgBase hover:brightness-95"
+            : isOrange
+            ? "bg-orangeBrand text-white hover:brightness-110"
+            : "bg-surfaceBtn text-white hover:bg-white/10";
+
+          const pixPrice = Math.round(pkg.price * 0.95);
+          const boleto6x = pkg.price / 6;
+
+          const featuresHtml = pkg.features
+            .map(
+              (item) => `
+                <li class="flex items-start gap-2.5 text-sm text-zinc-300">
+                  <svg class="mt-0.5 h-4 w-4 shrink-0 ${isOrange ? "text-orangeBrand" : "text-limeBrand"}" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                  </svg>
+                  <span>${item}</span>
+                </li>
+              `
+            )
+            .join("");
+
+          return `
+            <article class="flex flex-col justify-between rounded-2xl border bg-surface p-6 transition-transform duration-300 hover:-translate-y-1 ${borderClass}">
+              <div>
+                <div class="flex min-h-[26px] items-center justify-between gap-2">
+                  <h3 class="font-display text-lg font-bold text-white">${pkg.name}</h3>
+                </div>
+                ${badgeHtml ? `<div class="mt-2">${badgeHtml}</div>` : `<div class="mt-2 h-[22px]"></div>`}
+
+                <p class="mt-3 text-xs leading-relaxed text-zinc-400">${pkg.subtitle}</p>
+
+                <div class="mt-4 border-b border-white/[0.08] pb-5">
+                  <span class="font-display text-3xl font-extrabold text-white">${formatBRL(pkg.price)}</span>
+                  <p class="mt-1.5 text-xs text-limeBrand font-medium">
+                    ${formatBRL(pixPrice)} no Pix à vista (5% OFF)
+                  </p>
+                  <p class="mt-0.5 text-[11px] text-zinc-500">
+                    ou até 6x de ${formatBRL(boleto6x)} no boleto
+                  </p>
+                </div>
+
+                <ul class="mt-5 space-y-3">
+                  ${featuresHtml}
+                </ul>
+              </div>
+
+              <div class="mt-7">
+                <button
+                  type="button"
+                  data-choose-package="${pkg.id}"
+                  class="choose-pkg-btn w-full rounded-xl px-5 py-3 text-sm font-bold transition focus:outline-none focus:ring-2 focus:ring-limeBrand/50 ${buttonClass}"
+                >
+                  Escolher pacote
+                </button>
+              </div>
+            </article>
+          `;
+        }).join("");
+
+        document.querySelectorAll(".choose-pkg-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const pkgId = btn.getAttribute("data-choose-package");
+            syncSelection(pkgId, selectedPaymentId);
+            document.getElementById("orcamento").scrollIntoView({ behavior: "smooth", block: "start" });
+          });
+        });
+      }
+
+      // Renderiza os 6 cards de pagamento com simulação dinâmica
+      function renderPaymentCards() {
+        const pkg = getPackage(selectedPackageId);
+
+        paymentOptionsGrid.innerHTML = PAYMENT_METHODS.map((method) => {
+          const calc = method.compute(pkg.price);
+          const isSelected = method.id === selectedPaymentId;
+
+          const tagClasses =
+            method.tagTone === "lime"
+              ? "bg-limeBrand text-bgBase"
+              : method.tagTone === "orange"
+              ? "bg-orangeBrand text-white"
+              : "bg-white/10 text-zinc-300";
+
+          const cardBorder = isSelected
+            ? "border-limeBrand bg-surfaceAlt"
+            : "border-white/[0.08] bg-surface hover:border-white/20";
+
+          return `
+            <article
+              data-select-payment="${method.id}"
+              class="payment-card cursor-pointer flex flex-col justify-between rounded-2xl border p-6 transition duration-300 hover:-translate-y-0.5 ${cardBorder}"
+            >
+              <div>
+                <div class="flex items-center justify-between gap-2">
+                  <h3 class="font-display text-lg font-bold text-white">${method.title}</h3>
+                  <span class="rounded-full px-2.5 py-1 text-[10px] font-extrabold uppercase tracking-wider ${tagClasses}">
+                    ${method.tag}
+                  </span>
+                </div>
+
+                <div class="mt-4 border-b border-white/[0.08] pb-4">
+                  <div class="font-display text-2xl font-extrabold text-white">${calc.headline}</div>
+                  <p class="mt-1 text-xs font-medium text-limeBrand">${calc.detail}</p>
+                </div>
+
+                <p class="mt-4 text-xs leading-relaxed text-zinc-400">
+                  ${method.description}
+                </p>
+              </div>
+
+              <div class="mt-5 flex items-center justify-between text-xs font-semibold ${
+                isSelected ? "text-limeBrand" : "text-zinc-400"
+              }">
+                <span>${isSelected ? "Condição selecionada" : "Usar esta condição"}</span>
+                <span aria-hidden="true">→</span>
+              </div>
+            </article>
+          `;
+        }).join("");
+
+        document.querySelectorAll(".payment-card").forEach((card) => {
+          card.addEventListener("click", () => {
+            const payId = card.getAttribute("data-select-payment");
+            syncSelection(selectedPackageId, payId);
+          });
+        });
+      }
+
+      // Popula os selects
+      function populateSelects() {
+        const pkgOptions = PACKAGES.map(
+          (p) => `<option value="${p.id}">${p.name} — ${formatBRL(p.price)}</option>`
+        ).join("");
+        simPackageSelect.innerHTML = pkgOptions;
+        formPackage.innerHTML = pkgOptions;
+
+        formPayment.innerHTML = PAYMENT_METHODS.map(
+          (m) => `<option value="${m.id}">${m.shortLabel}</option>`
+        ).join("");
+      }
+
+      // Sincroniza todo o estado visual
+      function syncSelection(pkgId, payId) {
+        selectedPackageId = pkgId;
+        selectedPaymentId = payId;
+
+        simPackageSelect.value = pkgId;
+        formPackage.value = pkgId;
+        formPayment.value = payId;
+
+        const pkg = getPackage(pkgId);
+        const pay = getPayment(payId);
+        const calc = pay.compute(pkg.price);
+
+        selectedPillText.innerHTML = `Selecionado: <strong class="font-semibold text-white">${pkg.name} • ${calc.headline}</strong>`;
+        formPriceSummary.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span><strong class="text-white">${pkg.name}</strong> (${pay.title})</span>
+            <strong class="font-display text-base text-limeBrand">${calc.headline}</strong>
+          </div>
+          <p class="mt-1 text-xs text-zinc-400">${calc.detail}</p>
+        `;
+
+        renderPaymentCards();
+      }
+
+      function showFeedback(message, isError) {
+        formFeedback.textContent = message;
+        formFeedback.classList.remove(
+          "hidden",
+          "border-orangeBrand/50",
+          "bg-orangeBrand/10",
+          "text-orangeBrand",
+          "border-limeBrand/40",
+          "bg-limeBrand/10",
+          "text-limeBrand"
+        );
+        if (isError) {
+          formFeedback.classList.add("border-orangeBrand/50", "bg-orangeBrand/10", "text-orangeBrand");
+        } else {
+          formFeedback.classList.add("border-limeBrand/40", "bg-limeBrand/10", "text-limeBrand");
+        }
+      }
+
+      function formatDateBR(isoDate) {
+        if (!isoDate || !isoDate.includes("-")) return isoDate || "A definir";
+        const [y, m, d] = isoDate.split("-");
+        return `${d}/${m}/${y}`;
+      }
+
+      // Eventos dos selects
+      simPackageSelect.addEventListener("change", (e) => {
+        syncSelection(e.target.value, selectedPaymentId);
+      });
+
+      formPackage.addEventListener("change", (e) => {
+        syncSelection(e.target.value, selectedPaymentId);
+      });
+
+      formPayment.addEventListener("change", (e) => {
+        syncSelection(selectedPackageId, e.target.value);
+      });
+
+      // Envio do formulário para o WhatsApp
+      quoteForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+
+        const couple = document.getElementById("form-couple").value.trim();
+        const dateVal = document.getElementById("form-date").value;
+        const city = document.getElementById("form-city").value.trim();
+        const notes = document.getElementById("form-notes").value.trim();
+
+        if (!couple || !dateVal) {
+          showFeedback("Por favor, preencha o nome do casal e a data prevista do casamento.", true);
+          return;
+        }
+
+        const pkg = getPackage(selectedPackageId);
+        const pay = getPayment(selectedPaymentId);
+        const calc = pay.compute(pkg.price);
+
+        const lines = [
+          "Olá, Frame! Vi a proposta de casamento e gostaria de consultar disponibilidade:",
+          "",
+          `*Pacote:* ${pkg.name} (${formatBRL(pkg.price)})`,
+          `*Forma de pagamento:* ${calc.whatsappSummary}`,
+          `*Casal:* ${couple}`,
+          `*Data do casamento:* ${formatDateBR(dateVal)}`,
+          `*Cidade / Local:* ${city || "Não informada"}`,
+        ];
+
+        if (notes) {
+          lines.push(`*Observações:* ${notes}`);
+        }
+
+        const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(lines.join("\n"))}`;
+        showFeedback("Tudo certo! Abrindo sua mensagem no WhatsApp...", false);
+        window.open(whatsappUrl, "_blank", "noopener,noreferrer");
+      });
+
+      // Controle do menu mobile
+      if (mobileMenuBtn && mobileMenu) {
+        mobileMenuBtn.addEventListener("click", () => {
+          const isHidden = mobileMenu.classList.toggle("hidden");
+          mobileMenuBtn.setAttribute("aria-expanded", String(!isHidden));
+          if (menuIconOpen && menuIconClose) {
+            menuIconOpen.classList.toggle("hidden", !isHidden);
+            menuIconClose.classList.toggle("hidden", isHidden);
+          }
+        });
+
+        mobileNavLinks.forEach((link) => {
+          link.addEventListener("click", () => {
+            mobileMenu.classList.add("hidden");
+            mobileMenuBtn.setAttribute("aria-expanded", "false");
+            if (menuIconOpen && menuIconClose) {
+              menuIconOpen.classList.remove("hidden");
+              menuIconClose.classList.add("hidden");
+            }
+          });
+        });
+      }
+
+      // Animação de entrada ao rolar
+      const revealElements = document.querySelectorAll(".reveal");
+      if ("IntersectionObserver" in window) {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add("is-visible");
+                observer.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.1 }
+        );
+        revealElements.forEach((el) => observer.observe(el));
+      } else {
+        revealElements.forEach((el) => el.classList.add("is-visible"));
+      }
+
+      // Inicialização
+      populateSelects();
+      renderPackages();
+      syncSelection(selectedPackageId, selectedPaymentId);
+    })();
+  </script>
+</body>
+</html>
